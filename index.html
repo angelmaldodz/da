@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Navidad para Dámaris ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    color: white;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #071c2c, #173e50, #48263f);
+    overflow-x: hidden;
+}
+
+/* FONDO NAVIDEÑO */
+
+body::before {
+    content: "❄       ✦       ❄          ✧       ❄";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: rgba(255,255,255,.22);
+    font-size: 25px;
+    line-height: 100px;
+    letter-spacing: 15px;
+    word-spacing: 20px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.luces {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: repeating-linear-gradient(
+        90deg,
+        #ffd98d 0 9px,
+        transparent 9px 35px,
+        #f5a8c2 35px 44px,
+        transparent 44px 70px
+    );
+    box-shadow: 0 0 15px #ffd98d;
+    z-index: 5;
+}
+
+/* BOTÓN DE MÚSICA */
+
+#musicaBtn {
+    position: fixed;
+    top: 22px;
+    right: 17px;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid #ffe0a9;
+    background: rgba(255,255,255,.13);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* CONTENIDO */
+
+.contenedor {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 75px 20px 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.pagina {
+    display: none;
+    min-height: 78vh;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: entrada .7s ease;
+}
+
+.pagina.activa {
+    display: flex;
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.etiqueta {
+    color: #f6d6a4;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(38px, 10vw, 58px);
+    color: #ffe4b5;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255,220,170,.4);
+}
+
+h2 {
+    font-size: 29px;
+    color: #ffe4b5;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    color: #fff4f7;
+}
+
+.tarjeta {
+    width: 100%;
+    padding: 27px 22px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,225,190,.35);
+    border-radius: 22px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.corazon {
+    color: #f6aac5;
+    font-size: 25px;
+    margin: 15px;
+}
+
+.decoracion {
+    color: #f5d8a9;
+    font-size: 25px;
+    margin: 15px;
+}
+
+/* BOTONES DE PÁGINAS */
+
+.boton {
+    margin-top: 25px;
+    padding: 13px 27px;
+    border-radius: 30px;
+    border: 1px solid #f5d8a9;
+    background: linear-gradient(135deg, #a64f70, #67385e);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    transition: .3s;
+}
+
+.boton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px #f3b6cd;
+}
+
+/* CARRUSEL */
+
+.carrusel {
+    width: 100%;
+    max-width: 390px;
+    margin: 15px auto;
+}
+
+.foto {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid #f3d4b2;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.controles button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #f5d8a9;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.puntos {
+    color: #f5d8a9;
+    margin-top: 12px;
+    letter-spacing: 6px;
+}
+
+/* CARTA */
+
+.sobre {
+    width: 100%;
+    max-width: 390px;
+    margin: 10px auto;
+    cursor: pointer;
+}
+
+.sobre-tapa {
+    background: linear-gradient(135deg, #a64f70, #66334f);
+    padding: 35px 20px;
+    border-radius: 18px;
+    border: 1px solid #f6d9ac;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    transition: .5s;
+}
+
+.sobre-tapa h2 {
+    margin: 0;
+}
+
+.carta {
+    display: none;
+    background: #fff0df;
+    color: #543448;
+    padding: 25px 20px;
+    border-radius: 15px;
+    animation: entrada .8s ease;
+    text-align: left;
+}
+
+.carta p {
+    color: #543448;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.carta h2 {
+    color: #9c4e6c;
+    text-align: center;
+}
+
+.carta.abierta {
+    display: block;
+}
+
+.sobre-tapa.oculta {
+    display: none;
+}
+
+.instruccion {
+    font-size: 13px;
+    color: #f6d6a4;
+    margin-top: 12px;
+}
+
+.pie {
+    color: #e9cbdc;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width: 430px) {
+    .contenedor {
+        padding: 75px 16px 25px;
+    }
+
+    .foto {
+        height: 390px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    .tarjeta {
+        padding: 23px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="luces"></div>
+
+<!-- BOTÓN DE MÚSICA -->
+<button id="musicaBtn" onclick="controlarMusica()">♫</button>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<main class="contenedor">
+
+<!-- PÁGINA 1: PORTADA -->
+<section class="pagina activa" id="pagina1">
+
+    <div class="etiqueta">Navidad 2026 · Un regalo para ti</div>
+
+    <div class="decoracion">❄ ✨ ❄</div>
+
+    <h1>Para Dámaris</h1>
+
+    <div class="tarjeta">
+        <p>
+            Mi niña, esta Navidad quería hacerte
+            algo especial. Tal vez no sea un regalo
+            que pueda entregarte en tus manos,
+            pero sí está hecho con muchísimo amor.
+        </p>
+
+        <p>
+            Quiero dedicarte estas palabras para
+            recordarte lo importante que eres
+            para mí y lo feliz que me hace tenerte.
+        </p>
+    </div>
+
+    <div class="corazon">♡</div>
+
+    <button class="boton" onclick="irPagina(2)">
+        Comenzar mi sorpresa ❤️
+    </button>
+
+</section>
+
+
+<!-- PÁGINA 2: NUESTRA HISTORIA -->
+<section class="pagina" id="pagina2">
+
+    <div class="etiqueta">Todo comenzó con un mensaje</div>
+
+    <h2>Nuestra historia ❤️</h2>
+
+    <div class="tarjeta">
+        <p>
+            Quién iba a pensar que por medio de
+            Instagram iba a conocer a una persona
+            tan especial como tú.
+        </p>
+
+        <p>
+            Empezamos hablando, conociéndonos
+            poquito a poquito, compartiendo
+            conversaciones y momentos que
+            fueron haciendo que te quisiera cada vez más.
+        </p>
+
+        <p>
+            Y después llegó algo muy bonito:
+            comenzamos nuestra relación.
+            Desde entonces te convertiste en
+            alguien que ocupa un lugar muy especial
+            en mi corazón.
+        </p>
+
+        <p>
+            Gracias por llegar a mi vida,
+            por cada conversación, cada sonrisa
+            y por todo lo bonito que me haces sentir.
+        </p>
+    </div>
+
+    <div class="decoracion">♡ ❄ ♡</div>
+
+    <button class="boton" onclick="irPagina(3)">
+        Continuar →
+    </button>
+
+</section>
+
+
+<!-- PÁGINA 3: CINCO FOTOS -->
+<section class="pagina" id="pagina3">
+
+    <div class="etiqueta">Mi persona favorita</div>
+
+    <h2>De ti me enamoré</h2>
+
+    <p>
+        No me canso de verte. Cada foto tuya
+        tiene algo que consigue sacarme una sonrisa.
+    </p>
+
+    <div class="carrusel">
+
+        <img src="imagenes/foto1.jpg"
+             class="foto"
+             id="foto"
+             alt="Foto de Dámaris">
+
+
+        <div class="puntos" id="puntos">
+            ● ○ ○ ○ ○
+        </div>
+
+    </div>
+
+    <p>
+        Ojalá pronto podamos tener nuestras
+        propias fotos juntos. ❤️
+    </p>
+
+    <button class="boton" onclick="irPagina(4)">
+        Tengo una carta para ti 💌
+    </button>
+
+</section>
+
+
+<!-- PÁGINA 4: CARTA -->
+<section class="pagina" id="pagina4">
+
+    <div class="etiqueta">Algo que quiero decirte</div>
+
+    <h2>Una carta para mi niña</h2>
+
+    <p>
+        Toca el sobre para abrir tu cartita.
+    </p>
+
+    <div class="sobre" onclick="abrirCarta()">
+
+        <div class="sobre-tapa" id="tapa">
+            <div style="font-size:45px;">💌</div>
+            <h2>Para mi amor</h2>
+            <div class="instruccion">
+                Toca aquí para abrir
+            </div>
+        </div>
+
+        <div class="carta" id="carta">
+
+            <h2>Mi querida Dámaris ❤️</h2>
+
+            <p>
+                Primero que nada, quiero darte
+                las gracias por estar en mi vida.
+                Gracias por permitirme conocerte,
+                por compartir tu tiempo conmigo
+                y por hacerme sentir tantas cosas bonitas.
+            </p>
+
+            <p>
+                Quiero que sepas que te amo muchísimo.
+                A veces quisiera tenerte aquí conmigo,
+                abrazarte fuerte y decirte todo esto
+                mirándote a los ojos.
+            </p>
+
+            <p>
+                Me pone un poquito triste pensar
+                que en estas fechas no podemos estar
+                juntos, que no puedo darte un abrazo
+                ni pasar la Navidad a tu lado.
+            </p>
+
+            <p>
+                Pero también me emociona pensar
+                que algún día podremos hacerlo.
+                Tengo muchas ganas de verte,
+                tomarte de la mano, abrazarte
+                y crear recuerdos que sean solamente nuestros.
+            </p>
+
+            <p>
+                No sé cuándo llegará ese día,
+                pero espero de corazón que sea pronto.
+                Mientras tanto, quiero seguir
+                compartiendo contigo cada momento
+                que podamos.
+            </p>
+
+            <p>
+                Te amo, mi niña. Nunca dudes
+                de lo especial que eres para mí.
+            </p>
+
+            <h2>Con todo mi amor, para ti. 💗</h2>
+
+        </div>
+
+    </div>
+
+    <button class="boton" onclick="irPagina(5)">
+        Mi último mensajito ❤️
+    </button>
+
+</section>
+
+
+<!-- PÁGINA 5: NAVIDAD -->
+<section class="pagina" id="pagina5">
+
+    <div class="etiqueta">24 de diciembre</div>
+
+    <div class="decoracion">🎄 ✨ 🎄</div>
+
+    <h1>¡Feliz Navidad!</h1>
+
+    <h2>Mi amor, Dámaris ❤️</h2>
+
+    <div class="tarjeta">
+
+        <p>
+            Espero que esta Navidad esté llena
+            de alegría, tranquilidad y muchas
+            razones para sonreír.
+        </p>
+
+        <p>
+            Ojalá pudiéramos estar juntos para
+            pasar estas fechas, abrazarnos,
+            reírnos y disfrutar de nuestra primera
+            Navidad como novios.
+        </p>
+
+        <p>
+            Aunque hoy nos toque estar a distancia,
+            quiero que sepas que te llevo presente
+            y que deseo con todo mi corazón
+            que pronto podamos estar frente a frente.
+        </p>
+
+        <p>
+            Gracias por ser parte de mi vida.
+            Te amo muchísimo y espero que esta
+            sea la primera de muchas Navidades
+            que compartamos.
+        </p>
+
+        <div class="decoracion">❤️ ❄ ❤️</div>
+
+        <h2>Te amo muchísimo, mi niña.</h2>
+
+        <p>
+            Que esta Navidad sea tan bonita
+            como la sonrisa que me regalas.
+        </p>
+
+        <div class="corazon">♡</div>
+
+    </div>
+
+    <button class="boton" onclick="irPagina(1)">
+        Volver a comenzar ↺
+    </button>
+
+    <div class="pie">
+        Hecho con mucho amor para Dámaris.
+    </div>
+
+</section>
+
+</main>
+
+<script>
+
+// CAMBIAR DE PÁGINA
+
+let paginaActual = 1;
+
+function irPagina(numero) {
+
+    document.getElementById("pagina" + paginaActual)
+        .classList.remove("activa");
+
+    paginaActual = numero;
+
+    document.getElementById("pagina" + paginaActual)
+        .classList.add("activa");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// CARRUSEL DE CINCO FOTOS
+
+let fotos = [
+    "imagenes/foto1.jpg",
+    "imagenes/foto2.jpg",
+    "imagenes/foto3.jpg",
+    "imagenes/foto4.jpg",
+    "imagenes/foto5.jpg",
+];
+
+let posicion = 0;
+
+function mostrarFoto() {
+
+    document.getElementById("foto").src =
+        fotos[posicion];
+
+    let puntos = "";
+
+    for(let i = 0; i < fotos.length; i++) {
+        puntos += i === posicion ? "● " : "○ ";
+    }
+
+    document.getElementById("puntos").textContent = puntos;
+}
+
+function siguiente() {
+    posicion = (posicion + 1) % fotos.length;
+    mostrarFoto();
+}
+
+function anterior() {
+    posicion = (posicion - 1 + fotos.length) % fotos.length;
+    mostrarFoto();
+}
+
+// CAMBIO AUTOMÁTICO CADA 3.5 SEGUNDOS
+
+setInterval(siguiente, 300);
+
+
+// ABRIR CARTA
+
+function abrirCarta() {
+
+    document.getElementById("tapa")
+        .classList.add("oculta");
+
+    document.getElementById("carta")
+        .classList.add("abierta");
+
+}
+
+
+// MÚSICA
+
+let audio = document.getElementById("musica");
+let reproduciendo = false;
+
+function controlarMusica() {
+
+    if(reproduciendo) {
+
+        audio.pause();
+        reproduciendo = false;
+
+    } else {
+
+        audio.play().then(() => {
+            reproduciendo = true;
+        }).catch(() => {
+            alert("No se pudo reproducir. Revisa que el archivo musica.mp3 esté en la carpeta principal.");
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
